@@ -112,7 +112,6 @@
   (begin
     (asserts! (is-active) ERR-CONTRACT-PAUSED)
     (asserts! (>= amount MIN-STAKE-AMOUNT) ERR-BELOW-MINIMUM)
-    (asserts! (> amount u0) ERR-INVALID-AMOUNT)
 
     ;; Transfer STX from caller to this contract
     (try! (stx-transfer? amount tx-sender (as-contract tx-sender)))
@@ -143,7 +142,6 @@
   (begin
     (asserts! (is-active) ERR-CONTRACT-PAUSED)
     (asserts! (>= amount MIN-LOAN-AMOUNT) ERR-BELOW-MINIMUM)
-    (asserts! (> amount u0) ERR-INVALID-AMOUNT)
 
     (let
       (
