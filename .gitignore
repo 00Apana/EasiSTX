@@ -6,17 +6,24 @@
 # CRITICAL SECURITY: Private Keys, Secrets, and Sensitive Data
 # ============================================================================
 
-# Environment variables
+# Environment variables (all variants)
 .env
+.env.*
 .env.local
 .env.*.local
+.env.production
+.env.staging
 .env.production.local
 .env.development.local
 .env.test.local
 
-# Private keys and mnemonics (CRITICAL)
+# Private keys, certificates, and keystores (CRITICAL)
 *.key
 *.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
 *.private
 *.secret
 private-key.txt
@@ -316,3 +323,12 @@ settings/Mainnet.toml
 settings/Testnet.toml
 deployments/
 *.deployment.json
+
+# Extra Security Rules
+.env.production
+.env.staging
+*.p12
+*.pfx
+*.keystore
+*.jks
+settings/Simnet.toml

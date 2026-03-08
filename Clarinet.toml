@@ -5,14 +5,13 @@ authors = []
 telemetry = false
 cache_dir = "./.cache"
 
-[[contracts]]
-name = "easistx-core"
+[contracts.easistx-core]
 path = "contracts/easistx-core.clar"
 clarity_version = 2
 epoch = 2.5
+depends_on = ["easistx-token"]
 
-[[contracts]]
-name = "easistx-token"
+[contracts.easistx-token]
 path = "contracts/easistx-token.clar"
 clarity_version = 2
 epoch = 2.5

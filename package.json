@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "Micro-lending DeFi protocol on Stacks blockchain",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test": "clarinet test",
+    "test": "npx vitest run",
     "check": "clarinet check",
     "deploy:devnet": "ts-node scripts/deploy.ts devnet",
     "deploy:testnet": "ts-node scripts/deploy.ts testnet",
@@ -25,6 +25,14 @@
   "license": "MIT",
   "dependencies": {
     "@yusufolosun/defikit": "^1.0.0",
-    "@yusufolosun/stx-utils": "^1.1.0"
+    "@yusufolosun/stx-utils": "^1.1.0",
+    "bip39": "^3.1.0"
+  },
+  "devDependencies": {
+    "@stacks/clarinet-sdk": "^3.14.1",
+    "@types/node": "^25.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18",
+    "vitest-environment-clarinet": "^3.0.2"
   }
 }
