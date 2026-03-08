@@ -3,24 +3,10 @@
 ;; ============================================================================
 ;; Protocol governance token for the EasiSTX micro-lending platform.
 ;; Implements the SIP-010 fungible token standard with owner-controlled minting.
+;;
+;; NOTE: To formally implement SIP-010, deploy the trait in a separate contract
+;; and add (impl-trait <trait-contract>.sip-010-trait) here.
 ;; ============================================================================
-
-;; ---------------------------------------------------------------------------
-;; SIP-010 Trait
-;; ---------------------------------------------------------------------------
-;; Inline trait definition so the contract is self-contained.
-
-(define-trait sip-010-trait
-  (
-    (transfer (uint principal principal (optional (buff 34))) (response bool uint))
-    (get-name () (response (string-ascii 32) uint))
-    (get-symbol () (response (string-ascii 32) uint))
-    (get-decimals () (response uint uint))
-    (get-balance (principal) (response uint uint))
-    (get-total-supply () (response uint uint))
-    (get-token-uri () (response (optional (string-utf8 256)) uint))
-  )
-)
 
 ;; ---------------------------------------------------------------------------
 ;; Constants
@@ -74,7 +60,7 @@
 
     ;; Print memo if provided
     (match memo
-      m (print m)
+      m (begin (print m) true)
       true
     )
 
