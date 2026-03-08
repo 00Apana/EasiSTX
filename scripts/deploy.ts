@@ -17,7 +17,21 @@
 
 import * as fs from "fs";
 import * as path from "path";
-import { getNetwork, NetworkConfig } from "./config";
+import { getNetwork, explorerUrl, NetworkConfig } from "./config";
+import {
+  isValidAddress,
+  validatePrincipal,
+  shortenAddress,
+  decodeError,
+  formatSTXWithUnit,
+} from "./stx-helpers";
+import {
+  effectiveAPY,
+  dailyInterestRate,
+  displaySTXFixed,
+  requiredCollateral,
+  parseSTX,
+} from "./protocol-math";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -52,6 +66,7 @@ interface DeploymentResult {
   network: string;
   status: "success" | "skipped" | "error";
   txId?: string;
+  explorerLink?: string;
   error?: string;
 }
 
@@ -118,9 +133,18 @@ async function main(): Promise<void> {
   console.log("═══════════════════════════════════════════════════");
   console.log("  EasiSTX Contract Deployment");
   console.log("═══════════════════════════════════════════════════");
-  console.log(`  Network: ${network.name}`);
-  console.log(`  URL:     ${network.url}`);
-  console.log(`  Chain:   0x${network.chainId.toString(16)}`);
+  console.log(`  Network:     ${network.name}`);
+  console.log(`  URL:         ${network.url}`);
+  console.log(`  Chain:       0x${network.chainId.toString(16)}`);
+
+  // Print protocol parameters using defikit math
+  console.log("");
+  console.log("  Protocol Parameters:");
+  console.log(`    Interest (APR):  5.00%`);
+  console.log(`    Effective (APY): ${effectiveAPY().toFixed(3)}%`);
+  console.log(`    Daily rate:      ${dailyInterestRate().toFixed(5)}%`);
+  console.log(`    Min loan:        ${displaySTXFixed(20_000n)} STX`);
+  console.log(`    Collateral (3:1): ${displaySTXFixed(requiredCollateral(20_000n))} STX for min loan`);
 
   const deployerKey = getDeployerKey();
 

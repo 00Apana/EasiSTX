@@ -1,0 +1,30 @@
+{
+  "name": "easistx",
+  "version": "1.0.0",
+  "description": "Micro-lending DeFi protocol on Stacks blockchain",
+  "private": true,
+  "type": "commonjs",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "clarinet test",
+    "check": "clarinet check",
+    "deploy:devnet": "ts-node scripts/deploy.ts devnet",
+    "deploy:testnet": "ts-node scripts/deploy.ts testnet",
+    "deploy:mainnet": "ts-node scripts/deploy.ts mainnet"
+  },
+  "keywords": [
+    "stacks",
+    "stx",
+    "defi",
+    "micro-lending",
+    "clarity",
+    "blockchain"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@yusufolosun/defikit": "^1.0.0",
+    "@yusufolosun/stx-utils": "^1.1.0"
+  }
+}
